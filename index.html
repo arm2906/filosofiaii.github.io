@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herramientas Digitales — Filosofía II</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0e17;
+    --bg2: #0f1420;
+    --bg3: #141926;
+    --accent: #00d4ff;
+    --accent2: #7b61ff;
+    --accent3: #00ff9d;
+    --accent4: #ff6b6b;
+    --accent5: #a3e635;
+    --text: #e8eaf0;
+    --text-muted: #8891a8;
+    --border: rgba(0,212,255,0.15);
+    --border2: rgba(255,255,255,0.06);
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* MARQUEE */
+  .marquee-banner {
+    background: rgba(163,230,53,0.05);
+    border-bottom: 1px solid rgba(163,230,53,0.2);
+    overflow: hidden;
+    padding: 12px 0;
+    white-space: nowrap;
+  }
+  .marquee-inner { display: inline-block; animation: scroll-left 26s linear infinite; }
+  .marquee-inner span {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--accent5);
+    text-transform: uppercase;
+    padding: 0 36px;
+  }
+  @keyframes scroll-left { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  .wrapper { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* HEADER */
+  header { padding: 52px 0 40px; border-bottom: 1px solid var(--border); margin-bottom: 52px; }
+  .tag-line {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em;
+    color: var(--accent5); text-transform: uppercase; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .tag-line::before { content:''; display:inline-block; width:28px; height:1px; background:var(--accent5); }
+  h1.main-title {
+    font-family: var(--mono); font-size: clamp(20px,4vw,34px); font-weight:700;
+    color:#fff; line-height:1.2; letter-spacing:-0.02em; margin-bottom:12px;
+  }
+  h1.main-title span { color: var(--accent5); }
+  .subtitle { font-size:13px; color: var(--text-muted); font-family: var(--mono); letter-spacing:0.05em; }
+
+  /* META CARDS */
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 52px;
+  }
+  .meta-card {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .meta-card .label {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+    color: var(--accent2); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .meta-card .value {
+    font-size: 13.5px; color: var(--text); line-height: 1.5;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family: var(--mono); font-size:10px; letter-spacing:0.2em;
+    color: var(--accent5); text-transform:uppercase; margin-bottom:22px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .section-label::after { content:''; flex:1; height:1px; background:var(--border2); }
+
+  /* INTRODUCCIÓN */
+  .intro-block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent5);
+    border-radius: 12px;
+    padding: 28px 30px;
+    margin-bottom: 52px;
+  }
+  .intro-block p {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.85;
+    margin-bottom: 0;
+  }
+
+  /* PROPOSICIONES */
+  .prop-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 52px;
+  }
+  .prop-item {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 18px 22px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .prop-item:hover {
+    border-color: rgba(163,230,53,0.3);
+    background: var(--bg3);
+  }
+  .prop-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent5);
+    min-width: 30px;
+    padding-top: 2px;
+    letter-spacing: 0.05em;
+    opacity: 0.7;
+  }
+  .prop-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.75;
+  }
+  .prop-keyword {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  /* ALUMNOS */
+  .alumnos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 52px;
+  }
+  .alumno-card {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: border-color 0.2s;
+  }
+  .alumno-card:hover { border-color: rgba(123,97,255,0.4); }
+  .avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(123,97,255,0.15);
+    border: 1px solid rgba(123,97,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 11px; color: var(--accent2);
+    flex-shrink: 0;
+  }
+  .alumno-name { font-size: 13px; color: var(--text); line-height: 1.4; }
+
+  /* DIVIDER */
+  .divider { height:1px; background:linear-gradient(90deg,transparent,var(--border),transparent); margin:48px 0; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border2); padding-top: 28px; margin-top: 56px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+  }
+  footer span { font-family:var(--mono); font-size:11px; color:var(--text-muted); letter-spacing:0.05em; }
+  .dot { color: var(--accent5); }
+
+  /* BADGE */
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 20px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+    background: rgba(163,230,53,0.08); color: var(--accent5);
+    border: 1px solid rgba(163,230,53,0.2);
+    margin-bottom: 16px;
+  }
+</style>
+</head>
+<body>
+
+<!-- MARQUEE -->
+<div class="marquee-banner">
+  <div class="marquee-inner">
+    <span>Herramientas Digitales</span><span>·</span>
+    <span>Filosofía II</span><span>·</span>
+    <span>Texto Argumentativo</span><span>·</span>
+    <span>CECyT 2 Miguel Bernard</span><span>·</span>
+    <span>Semestre 2026</span><span>·</span>
+    <span>Herramientas Digitales</span><span>·</span>
+    <span>Filosofía II</span><span>·</span>
+    <span>Texto Argumentativo</span><span>·</span>
+    <span>CECyT 2 Miguel Bernard</span><span>·</span>
+    <span>Semestre 2026</span><span>·</span>
+  </div>
+</div>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="tag-line">Proyecto Aula — Filosofía II</div>
+    <h1 class="main-title">Herramientas Digitales y su uso<br>correcto en el <span>ámbito académico</span></h1>
+    <p class="subtitle">// Texto Argumentativo · Grupo 2IM21 · 08 de junio de 2026</p>
+  </header>
+
+  <!-- META INFO -->
+  <section style="margin-bottom:52px;">
+    <div class="section-label">Información del proyecto</div>
+    <div class="meta-grid">
+      <div class="meta-card">
+        <div class="label">Institución</div>
+        <div class="value">Centro de Estudios Científicos y Tecnológicos No. 2 "Miguel Bernard"</div>
+      </div>
+      <div class="meta-card">
+        <div class="label">Materia</div>
+        <div class="value">Filosofía II</div>
+      </div>
+      <div class="meta-card">
+        <div class="label">Profesora</div>
+        <div class="value">Laura Larissa Fernández Fonrouge</div>
+      </div>
+      <div class="meta-card">
+        <div class="label">Grupo</div>
+        <div class="value">2IM21</div>
+      </div>
+    </div>
+  </section>
+
+ <!-- ALUMNOS -->
+  <section>
+    <div class="section-label">Presentan los alumnos</div>
+    <div class="alumnos-grid">
+
+      <div class="alumno-card">
+        <div class="avatar">AC</div>
+        <span class="alumno-name">Alonso Caballero José Armando</span>
+      </div>
+
+      <div class="alumno-card">
+        <div class="avatar">CM</div>
+        <span class="alumno-name">Chávez Morales Inés Pamela</span>
+      </div>
+
+      <div class="alumno-card">
+        <div class="avatar">EH</div>
+        <span class="alumno-name">Emmanuel Alejandro Herrera Huerta</span>
+      </div>
+
+      <div class="alumno-card">
+        <div class="avatar">OC</div>
+        <span class="alumno-name">Olguín Cedillo Gustavo Tonatihu</span>
+      </div>
+
+      <div class="alumno-card">
+        <div class="avatar">PA</div>
+        <span class="alumno-name">Pholenz Alanis Diego</span>
+      </div>
+
+      <div class="alumno-card">
+        <div class="avatar">VR</div>
+        <span class="alumno-name">Verdiguel Rocha Santiago</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INTRODUCCIÓN -->
+  <section style="margin-bottom:52px;">
+    <div class="section-label">Tema del proyecto</div>
+    <div class="intro-block">
+      <span class="badge">Texto argumentativo</span>
+      <p>
+        El tema trabajado para este texto argumentativo como proyecto aula de la materia de Filosofía II son las <strong style="color:var(--accent5)">herramientas digitales y su uso correcto en el ámbito académico</strong>. A través de una serie de proposiciones lógicas se analiza cómo el uso de plataformas educativas, recursos digitales, videoconferencias e inteligencia artificial impacta directamente en la calidad del aprendizaje y el desarrollo académico de los estudiantes.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROPOSICIONES -->
+  <section style="margin-bottom:52px;">
+    <div class="section-label">Proposiciones lógicas</div>
+    <div class="prop-grid">
+
+      <div class="prop-item">
+        <span class="prop-num">P01</span>
+        <p class="prop-text">Si los estudiantes usan <span class="prop-keyword">plataformas educativas</span>, entonces mejoran su aprendizaje. Si los docentes emplean recursos digitales, entonces las clases son más dinámicas. Además, si los estudiantes no mejoran su aprendizaje o las clases no son más dinámicas, entonces los estudiantes no utilizan plataformas educativas o las clases no son más dinámicas.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P02</span>
+        <p class="prop-text">Si los docentes realizan <span class="prop-keyword">videoconferencias</span> y los estudiantes tienen acceso a internet, entonces las clases se pueden desarrollar a distancia.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P03</span>
+        <p class="prop-text">Los <span class="prop-keyword">proyectos digitales</span> son exitosos si y solo si existe colaboración entre estudiantes y se utilizan herramientas tecnológicas.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P04</span>
+        <p class="prop-text">Si los estudiantes no utilizan <span class="prop-keyword">contraseñas seguras</span>, entonces la información está en riesgo.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P05</span>
+        <p class="prop-text">Si la <span class="prop-keyword">Inteligencia Artificial</span> no es una imitación del humano, entonces la Inteligencia Artificial es honesta.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P06</span>
+        <p class="prop-text">Si el teléfono tiene <span class="prop-keyword">Google</span> instalado, entonces el teléfono es móvil; y efectivamente el teléfono tiene Google instalado, por lo tanto, el teléfono es móvil.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P07</span>
+        <p class="prop-text">Si las <span class="prop-keyword">aplicaciones</span> son programas y las aplicaciones son entornos digitales, entonces los programas son entornos digitales.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P08</span>
+        <p class="prop-text">Si las investigaciones usan <span class="prop-keyword">internet</span>, entonces las investigaciones buscan comprobar información exacta. Si Wikipedia es exacta, entonces las investigaciones usan Wikipedia. Si las investigaciones no buscan comprobar información exacta o no usan Wikipedia, entonces las investigaciones no usan internet o no usan Wikipedia.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P09</span>
+        <p class="prop-text">Si las <span class="prop-keyword">videoconferencias</span> pueden ser un archivo escrito o los correos permiten enviar mensajes, y si las videoconferencias son un archivo escrito, entonces los PowerPoint pueden ser una presentación. Si los correos permiten enviar mensajes, entonces los navegadores permiten acceso a páginas web. Por lo tanto, los PowerPoint pueden ser una presentación o los navegadores permiten acceso a páginas web.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P10</span>
+        <p class="prop-text">Si las <span class="prop-keyword">plataformas educativas</span> facilitan el aprendizaje y las computadoras procesan datos, entonces los documentos tienen información.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P11</span>
+        <p class="prop-text">La información puede ser un objeto material si y solo si los <span class="prop-keyword">servicios de Google</span> funcionan con internet y los datos no son de opinión personal.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P12</span>
+        <p class="prop-text">Si los <span class="prop-keyword">correos electrónicos</span> permiten enviar mensajes digitales, entonces los archivos digitales almacenan información; y efectivamente los correos permiten enviar mensajes digitales. Se concluye que los archivos digitales almacenan información.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P13</span>
+        <p class="prop-text">Si el diseño en <span class="prop-keyword">Canvas</span> fue lento, entonces el cuestionario de Quizizz es tecnología educativa; y el diseño en Canvas fue lento, por lo tanto, el cuestionario de Quizizz es tecnología educativa.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P14</span>
+        <p class="prop-text">Si la plataforma de <span class="prop-keyword">Powtoon</span> es creadora de videos y la plataforma web Genially es creadora de contenidos visuales, entonces las animaciones de Animoto se suben a la nube.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P15</span>
+        <p class="prop-text">Si el software <span class="prop-keyword">Asana</span> fue desarrollado por corporaciones, entonces los tipos de empresa tecnológica de Microsoft funcionan o las colaboraciones de Trello son metodología.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P16</span>
+        <p class="prop-text"><span class="prop-keyword">Edmodo</span> tiene entorno virtual o el software Asana fue desarrollado por corporaciones. Si Edmodo tiene entorno virtual, entonces las plataformas de HubSpot están basadas en la nube. Si Asana fue diseñado por corporaciones, entonces las colaboraciones de Trello son metodología. Por lo tanto, las plataformas HubSpot están basadas en la nube o las colaboraciones de Trello son metodología.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P17</span>
+        <p class="prop-text">Si la <span class="prop-keyword">base de datos</span> organiza información estructurada, entonces la experiencia de usuario evalúa la satisfacción digital; y la base de datos organiza información estructurada, entonces la experiencia de usuario evalúa la satisfacción digital.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P18</span>
+        <p class="prop-text">Si la <span class="prop-keyword">plataforma educativa</span> sustituye al maestro y el aula virtual funciona sin red, entonces la app opera sin wifi.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P19</span>
+        <p class="prop-text">Si el <span class="prop-keyword">sistema operativo</span> gestiona los recursos del hardware, entonces el servidor no puede almacenar contenido para la red.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P20</span>
+        <p class="prop-text">Si la <span class="prop-keyword">base de datos</span> organiza información, entonces la experiencia de usuario evalúa satisfacción. Si la app opera sin wifi, entonces el archivo digital guarda información electrónica. Y si la experiencia de usuario no evalúa satisfacción o el archivo no guarda información, entonces la base de datos no organiza información o el archivo no guarda información.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P21</span>
+        <p class="prop-text">Si los <span class="prop-keyword">routers</span> no tienen señal estable, entonces las aplicaciones son más fluidas.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P22</span>
+        <p class="prop-text">Si los <span class="prop-keyword">sitios web</span> necesitan internet, entonces los routers tienen señal estable; y es cierto que los sitios web necesitan internet, entonces los routers tienen señal estable.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P23</span>
+        <p class="prop-text">Si los routers tienen señal estable y las <span class="prop-keyword">redes wifi</span> son accesibles, entonces las aplicaciones son más fluidas.</p>
+      </div>
+
+      <div class="prop-item">
+        <span class="prop-num">P24</span>
+        <p class="prop-text">Las <span class="prop-keyword">aplicaciones</span> son más fluidas si y solo si los sitios web necesitan internet y las redes wifi son accesibles.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <div style="text-align: center; font-family: Space Mono, DM Sans; color: #00ff9d;"><span style="text-align: center;">Evidencias del proyecto:</span></div>
+    <h2 class="section-title" style="text-align: center;"><a href="Menu Principal.html">Menu Principal</h2></a> 
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Herramientas Digitales <span class="dot">·</span> Filosofía II <span class="dot">·</span> Grupo 2IM21</span>
+    <span class="dot">// 08 · 06 · 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
